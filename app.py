@@ -66,6 +66,17 @@ Das Modell ist **ausgedacht**; keine Zahl ist eine Haftungs-, Rechts- oder Betri
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gleiche-versuche-andere-ursache-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Maschine steht kurz still, und später sind Aufträge zu spät. Wie viele davon wären ohne den Stillstand pünktlich gewesen? Dafür muss man denselben Tag zweimal nachspielen, mit und ohne Stillstand. Jeder der beiden nachgespielten Tage kann für sich völlig gewöhnlich aussehen, und trotzdem hängt die Antwort davon ab, was beide gemeinsam haben sollen: die Dauer je Auftrag, den Zufall je Uhrzeit oder gar nichts. Aus Notizen, in denen je Tag nur eine der beiden Varianten stattfindet (per Los bestimmt) und nur Ankunft, Beginn und Ende jedes Auftrags stehen, lässt sich das nicht ablesen. Diese Demo zeigt, wie weit die Antworten auseinanderliegen. Das Modell ist ausgedacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gleiche-versuche-andere-ursache-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Gegenwelt", expanded=True):
     answers = ev.two_job_day_answers((3, 3))
     table = ev.two_job_table()
@@ -300,6 +311,25 @@ ist die gesuchte mittlere Differenz bei jeder Kopplung dieselbe, und die Kopplun
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gleiche-versuche-andere-ursache-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Maschine mit Aufträgen in Ankunftsreihenfolge, die Verteilung der Dauern, eine Frist und ein Stillstand der Dauer $D$. Gesucht ist, welchen Anteil der mit Ausfall verspäteten Aufträge der Ausfall verursacht hat, je nach Kopplung der Welten mit und ohne Ausfall.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Aufträge in der Schicht |
+| $d_i$ | Bearbeitungsdauer von Auftrag $i$ |
+| $D$ | Länge des Stillstands vor Auftrag 3 |
+| $p_{0j}$, $p_{1j}$ | Wahrscheinlichkeit, dass Auftrag $j$ ohne bzw. mit Ausfall zu spät ist |
+| $h_j$ | Wahrscheinlichkeit, dass Auftrag $j$ mit Ausfall zu spät und ohne ihn pünktlich ist |
+| $S$ | Anteil durch den Ausfall |
+| $q$ | Wahrscheinlichkeit an einem beobachteten Tag, dass der Auftrag ohne Ausfall pünktlich wäre (Kopplung an der Uhrzeit) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gleiche-versuche-andere-ursache-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind die Verteilung der Dauern, der Ankunftsabstand 2, die Frist 3 und ein Stillstand der Dauer $D$ vor
